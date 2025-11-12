@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Appointment System - Login</title>
+     <link rel="stylesheet" href="style.css">
+     
+</head>
+<body>
+    <div class="login-container">
+        <div class="image-section">
+            <div class="logo-container">
+                <img src="CLINIC_LOGO.png" alt="Logo">
+            </div>
+            <h2><b>DNSC CLINIC APPOINTMENT SYSTEM</b></h2>
+        </div>
+        
+        <div class="form-section">
+            <div class="form-title">
+                <div class="school-logo">
+                    <img src="DNSC_LOGO.png" alt="DNSC LOGO">
+                </div>
+                <h2>Login to Your Account</h2>
+                <p>Enter your credentials to access the system</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" required>
+                        <option value="" selected disabled>Select your role</option>
+                        <option value="Patient">Patient</option>
+                        <option value="clinicstaff">Clinic Staff</option>
+                        <option value="Doctor">Doctor</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            
+            <div class="register-link">
+                <p>Don't have an account? <a href="register.html">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            
+            // Simple validation
+            if (!username || !password || !role) {
+                alert('Please fill in all fields');
+                return;
+            }
+            if (role === 'Doctor') {
+                window.location.href =   'admin-dashboard.html';
+            } else if (role === 'clinicstaff') {
+            window.location.href = 'staff-dashboard.html';
+            } else {
+            window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>
